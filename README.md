@@ -4,6 +4,8 @@
 
 ![EpiSentinel AI portfolio cover](assets/portfolio/cover.svg)
 
+[Download the 2× high-resolution LinkedIn cover](assets/portfolio/cover-linkedin-2x.png)
+
 ## Project snapshot
 
 A team-built platform for auditing and analyzing aggregated SIVIGILA dengue records. The repository combines CSV contracts and provenance checks, validated series construction, retrospective forecast services, an evidence-oriented Streamlit platform, and a separate FastAPI interface.
