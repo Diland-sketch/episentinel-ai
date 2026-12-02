@@ -1,75 +1,89 @@
 # EpiSentinel AI
 
-An academic epidemiological data engineering and predictive analytics project for dengue surveillance in Colombia. The repository combines source contracts, provenance audits, time-series preparation, retrospective modeling, alert services, a local demonstration platform, and an API.
-
-> **Scientific boundary:** this project is a research and software prototype. It does not establish clinical effectiveness, validated outbreak detection, or general predictive superiority. Historical results and component maturity vary; consult the dated evidence and limitations in `docs/`.
+**Epidemiological data engineering and predictive research with Python.**
 
 ![EpiSentinel AI portfolio cover](assets/portfolio/cover.svg)
 
-## Project status
+## Project snapshot
 
-The repository has progressed beyond its initial skeleton. Current `main` contains the B01/B02 CSV contract and audit, B03 series construction, B04 loader, B05 isolated pipeline, B06 forecast service, B07 signal service, B08 data observatory, Streamlit experiences, and a FastAPI service. Use [the current project state](docs/ESTADO_DEL_PROYECTO.md) and [I2 platform record](docs/PLATAFORMA_I2.md) for the authoritative status by increment.
+A team-built platform for auditing and analyzing aggregated SIVIGILA dengue records. The current repository combines CSV contracts and provenance checks, validated series construction, retrospective forecast services, an evidence-oriented Streamlit platform, and a separate FastAPI interface.
 
-The platform presents historical experiments, source validation, and analytical demonstrations. A visible phase or chart is not evidence that an experiment was rerun or that a model is ready for an operational health decision.
+| Historical source audit | Recorded result |
+|---|---:|
+| Raw records read | 223,651 |
+| Unrelated event-code records | 22 |
+| Additional invalid records | 4,546 |
+| Records accepted for the historical panel | 219,083 |
+| Municipalities in the accepted report | 1,124 |
+| Period covered | 2007–2022 |
+
+These figures come from the tracked audit report and refer to the historical source files used by the team. The source CSVs are not in Git; a current portal export may not reproduce the same bytes or counts.
+
+## Problem and solution
+
+The project addresses the difficulty of turning heterogeneous epidemiological CSVs into auditable time-series analyses without hiding parsing decisions, missing data, or source changes.
+
+The newer path uses explicit input contracts, source hashes, structured diagnostics, event and territory checks, calendar metadata, and a series-building boundary. Separate legacy experiments and interfaces remain identifiable so their historical assumptions are not silently applied to new data.
 
 ## Architecture
 
-The following diagram summarizes the current code boundaries. It is not a deployment diagram; no production health service is implied.
+The repository has distinct execution paths. [Architecture diagrams and module boundaries](docs/architecture/overview.md) are based on the imports and route handlers in the current code.
+
+### New CSV and series path
 
 ```mermaid
-flowchart LR
-  A["SIVIGILA CSV sources"] --> B["B01/B02 contracts and provenance audit"]
-  B --> C["B04 loader"]
-  C --> D["B05 isolated pipeline"]
-  D --> E["B03 series and calendar contracts"]
-  E --> F["B06 retrospective forecasts"]
-  E --> G["B07 period-level signals"]
-  D --> H["B08 observatory and local demonstrations"]
-  F --> I["Streamlit research UI"]
-  G --> I
-  H --> I
-  I --> J["FastAPI v2: explicit API surface"]
+flowchart TD
+  A["CSV entered in Streamlit Observatory"] --> B["B04 canonical loader"]
+  B --> C{"Accepted?"}
+  C -->|no| D["Show diagnostics; no partial series"]
+  C -->|yes| E["B05 isolated pipeline"]
+  E --> F["B03 series builder"]
+  F --> G["SeriesBundle: coverage and provenance"]
+  H["FastAPI v2 upload/manual routes"] --> I["B04 loader"]
+  I --> J["In-memory SessionStore"]
+  J --> K["FastAPI series route: B05 then B03"]
 ```
 
-See [architecture and data-quality flow](docs/architecture/overview.md) for component responsibilities and limitations.
+This path constructs and displays series. It does not automatically run B06 forecasts or B07 signals.
 
-## Data and reported audit
+### Historical research and API path
 
-The tracked ingestion report records the following historical source audit:
+```mermaid
+flowchart TD
+  A["Versioned local panel"] --> B["Streamlit historical views"]
+  B --> C["Baselines and SARIMA"]
+  B --> D["Legacy alert rules"]
+  E["FastAPI retrospective endpoint"] --> F["app.retrospective"]
+  F --> G["B06 forecast service"]
+  F --> H["B10 temporal evaluation"]
+  I["B07 signal service"] -. "standalone module; not wired to app/API" .-> J["No automatic execution"]
+```
 
-| Measure | Recorded value |
-|---|---:|
-| Raw CSV records | 223,651 |
-| Records for unrelated event codes | 22 |
-| Records after unrelated event exclusion | 223,629 |
-| Additional invalid records | 4,546 |
-| Records accepted for the historical panel | 219,083 |
-| Valid municipalities in that report | 1,124 |
-| Period covered | 2007–2022 |
-| Explicit week-53 records | 696 |
+The Streamlit laboratory presents phase evidence and navigates between views; it does not train models when users browse. FastAPI runs as a separate interface. B07 exists as a service module but is not called by the current Streamlit or FastAPI entry points.
 
-These figures describe a specific historical audit, not an assertion that the current portal export will reproduce the same bytes or counts. The source files are not tracked in Git. See [B02 provenance limitations](docs/PROCEDENCIA_B02.md) and [the CSV contract](docs/CONTRATO_CSV.md).
+## Technology and engineering capabilities
 
-The newer CSV contract keeps event codes separate, preserves explicit zero versus missing observations, checks row keys, and blocks invalid files. Legacy analytical panels still have separately documented rules; do not transfer their assumptions into newer input paths.
-
-## Modeling and analytics
-
-Implemented components include seasonal and last-value baselines, SARIMA services, temporal evaluation utilities, endemic-channel and EARS-style signal rules, and platform views. The project documents historical experiments and method-specific input restrictions.
-
-The available metrics and historical forecasts are conditional on the dataset, split, series selection, and code revision used for each run. They are not a clinical validation set. Week 53 handling, the legacy 52-position grid, territorial eligibility, missingness, and outbreak labels have known methodological limitations or open decisions.
+| Area | Components in the repository |
+|---|---|
+| Data contracts and provenance | Python, pandas, CSV schema validation, SHA-256 source audit |
+| Series construction | B03 calendars, territory/event contracts, coverage and lineage |
+| Pipeline orchestration | B05 calls B04, then B03 only after accepted input |
+| Retrospective analytics | B06 forecast service, B10 temporal protocol and rolling-origin planning |
+| Signal research | B07 period-level signal service with explicit non-evaluable states |
+| Interfaces | Streamlit research platform; separate FastAPI v2 endpoints |
+| Validation | pytest, synthetic fixtures, source-audit scripts, recorded historical evidence |
 
 ## Engineering decisions
 
-- Keep ingestion, canonical contracts, epidemiological series, forecasting, and signal evaluation behind explicit module boundaries.
-- Reject or block invalid source input instead of silently admitting partial files.
-- Keep event types and missingness explicit in the newer contracts.
-- Preserve historical pipeline behavior separately from conservative newer ingestion paths.
-- Use temporal evaluation utilities; do not infer an unbiased estimate of future performance from all historical demonstrations.
-- Treat the interface as a presentation layer for evidence and limitations, not as proof of model maturity.
+- Block invalid files instead of publishing partial ingestion.
+- Preserve explicit zero separately from missing periods in the newer input contracts.
+- Keep the canonical CSV path, the historical adapter, the B05 pipeline, retrospective forecasting, and signal evaluation as distinct responsibilities.
+- Preserve legacy panels and their assumptions separately from newer validated inputs.
+- Treat territory/calendar metadata as explicit and versionable; syntactic municipality candidates are not proof of official DIVIPOLA validity.
 
-See [ADR 0001](docs/architecture/adr/0001-contract-first-research-pipeline.md), [technical decisions](docs/DECISIONES_TECNICAS.md), and the detailed contracts under `docs/`.
+See [ADR 0001](docs/architecture/adr/0001-contract-first-research-pipeline.md) and [ADR 0002](docs/architecture/adr/0002-separate-historical-and-current-input-paths.md).
 
-## Run locally
+## Reproduce locally
 
 Requirements: Python 3.10+. Install only the extras needed for the selected component.
 
@@ -82,47 +96,31 @@ python -m pip install -e ".[dev,app,api]"
 python -m pytest -q
 ```
 
-The current tree also supports running the main local platform on port 8504:
+Run the integrated Streamlit platform:
 
 ```powershell
 .\.venv\Scripts\python.exe -B -m streamlit run app/platform_app.py --server.address 127.0.0.1 --server.port 8504 --server.headless true --browser.gatherUsageStats false
 ```
 
-The repository's test suite and platform require additional packages according to the selected extras. A local run may also require source data or ignored derived files; review the specific script documentation before running data-writing commands. This documentation branch has not rerun the suite or regenerated datasets, reports, forecasts, or dashboards.
+For B08's real-source demonstration, first review [the exact preparation and data-handling procedure](docs/DEMO_B08.md). It requires the locally held, hash-verified source files. The API starts separately; see [API v2](docs/API_V2.md). Data and derived outputs are not tracked.
 
-## Repository map
+The documentation branch has not rerun Python tests or regenerated data, forecasts, reports, or dashboards. The repository contains dated test and data-validation evidence; do not treat those historical results as a fresh run.
 
-| Path | Purpose |
-|---|---|
-| `src/episentinel/data/` | CSV contracts, adapters, loader, series and synthetic data |
-| `src/episentinel/services/` | Isolated pipeline, forecast result/service, signal service |
-| `src/episentinel/models/` | SARIMA implementation |
-| `src/episentinel/baselines/` | Baseline and endemic-channel methods |
-| `src/episentinel/detection/` | Legacy alert rules |
-| `src/episentinel/evaluation/` | Temporal protocol, metrics, rolling origin, selection |
-| `api/` | FastAPI application and schemas |
-| `app/` | Streamlit platform, demos, and presenters |
-| `scripts/` | Audit, build, preflight, benchmark, and evaluation utilities |
-| `tests/` | Unit and integration-contract tests |
-| `docs/` | Provenance, contracts, decisions, evidence, and limitations |
+## Limitations and roadmap
 
-## Limitations and responsible interpretation
+- This is an academic research prototype; it does not demonstrate clinical effectiveness or validated outbreak detection.
+- Legacy panel experiments may combine event codes 210+220, fold week 53 into a 52-position grid, or fill absent periods with zero. Those assumptions do not describe the newer canonical contract.
+- Historical territory selection and retrospective evaluation may have used information from the full period.
+- Exact reproduction depends on the original source files and their recorded hashes.
+- The B07 service is implemented but is not wired into the current Streamlit or API path.
+- Scientific choices such as calendar interpretation, missingness policy, territorial catalog validation, and operational outbreak definitions remain matters for team and domain review.
 
-- Results are retrospective, version-specific, and based on aggregated public surveillance records.
-- The data and methodology do not establish clinical effectiveness or validated outbreak detection.
-- Some historical panels combine dengue codes 210 and 220, fold week 53 into a 52-position grid, and fill some missing positions with zero; those choices can distort interpretation.
-- Territory selection can use information from the full historical period in legacy experiments, limiting claims of unbiased generalization.
-- Provenance records source identity and reported download date, but exact byte-for-byte recovery from the current portal export is not guaranteed.
-- Data files, personal download history, credentials, and local outputs are not included in the repository.
-- Prophet is listed as an optional dependency; do not describe it as implemented without checking the current source tree.
-- Do not use outputs for patient-level or operational decisions.
+## Team and attribution
 
-## Team and portfolio material
+Academic project, Universidad Popular del Cesar. Team DKK: Diland López, Kevin Noriega, and Kerin Maestre.
 
-Academic project — Universidad Popular del Cesar. Team DKK: Diland López, Kevin Noriega, and Kerin Maestre.
+See [PORTFOLIO.md](PORTFOLIO.md) for concise Spanish and English summaries, evidence-backed results, team/individual contribution boundaries, and interview prompts.
 
-See [PORTFOLIO.md](PORTFOLIO.md) for professional descriptions, CV bullets, evidence-backed results, contribution boundaries, and interview prompts.
+## Data source and reference
 
-## Source attribution
-
-The repository documents the SIVIGILA data source as the Colombian National Institute of Health dataset `4hyg-wa9d`. Check the current source metadata and license before reuse; consult [B02 provenance](docs/PROCEDENCIA_B02.md). The repository does not include the source CSV files.
+The repository identifies the source as the Colombian National Institute of Health SIVIGILA dataset `4hyg-wa9d`, available through the [Colombian Open Data Portal](https://www.datos.gov.co/d/4hyg-wa9d). Review current source metadata and license before reuse. The original CSV files are not included.
