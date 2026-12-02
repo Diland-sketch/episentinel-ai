@@ -6,7 +6,7 @@
 
 ## Project snapshot
 
-A team-built platform for auditing and analyzing aggregated SIVIGILA dengue records. The current repository combines CSV contracts and provenance checks, validated series construction, retrospective forecast services, an evidence-oriented Streamlit platform, and a separate FastAPI interface.
+A team-built platform for auditing and analyzing aggregated SIVIGILA dengue records. The repository combines CSV contracts and provenance checks, validated series construction, retrospective forecast services, an evidence-oriented Streamlit platform, and a separate FastAPI interface.
 
 | Historical source audit | Recorded result |
 |---|---:|
@@ -27,7 +27,7 @@ The newer path uses explicit input contracts, source hashes, structured diagnost
 
 ## Architecture
 
-The repository has distinct execution paths. [Architecture diagrams and module boundaries](docs/architecture/overview.md) are based on the imports and route handlers in the current code.
+The repository has distinct execution paths. [Architecture diagrams and module boundaries](docs/architecture/overview.md) are based on imports and route handlers in the current code.
 
 ### New CSV and series path
 
@@ -56,10 +56,10 @@ flowchart TD
   E["FastAPI retrospective endpoint"] --> F["app.retrospective"]
   F --> G["B06 forecast service"]
   F --> H["B10 temporal evaluation"]
-  I["B07 signal service"] -. "standalone module; not wired to app/API" .-> J["No automatic execution"]
+  I["B07 signal service: standalone module; not wired to app/API"]
 ```
 
-The Streamlit laboratory presents phase evidence and navigates between views; it does not train models when users browse. FastAPI runs as a separate interface. B07 exists as a service module but is not called by the current Streamlit or FastAPI entry points.
+The Streamlit laboratory presents phase evidence and navigates between views; browsing does not train models. FastAPI runs as a separate interface. B07 exists as a service module but is not called by the current Streamlit or FastAPI entry points.
 
 ## Technology and engineering capabilities
 
@@ -77,7 +77,7 @@ The Streamlit laboratory presents phase evidence and navigates between views; it
 
 - Block invalid files instead of publishing partial ingestion.
 - Preserve explicit zero separately from missing periods in the newer input contracts.
-- Keep the canonical CSV path, the historical adapter, the B05 pipeline, retrospective forecasting, and signal evaluation as distinct responsibilities.
+- Keep the canonical CSV path, historical adapter, B05 pipeline, retrospective forecasting, and signal evaluation as distinct responsibilities.
 - Preserve legacy panels and their assumptions separately from newer validated inputs.
 - Treat territory/calendar metadata as explicit and versionable; syntactic municipality candidates are not proof of official DIVIPOLA validity.
 
@@ -102,7 +102,7 @@ Run the integrated Streamlit platform:
 .\.venv\Scripts\python.exe -B -m streamlit run app/platform_app.py --server.address 127.0.0.1 --server.port 8504 --server.headless true --browser.gatherUsageStats false
 ```
 
-For B08's real-source demonstration, first review [the exact preparation and data-handling procedure](docs/DEMO_B08.md). It requires the locally held, hash-verified source files. The API starts separately; see [API v2](docs/API_V2.md). Data and derived outputs are not tracked.
+For B08's real-source demonstration, first review [the exact preparation and data-handling procedure](docs/DEMO_B08.md). It requires locally held, hash-verified source files. The API starts separately; see [API v2](docs/API_V2.md). Data and derived outputs are not tracked.
 
 The documentation branch has not rerun Python tests or regenerated data, forecasts, reports, or dashboards. The repository contains dated test and data-validation evidence; do not treat those historical results as a fresh run.
 
