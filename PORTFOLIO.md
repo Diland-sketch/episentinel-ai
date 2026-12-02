@@ -6,15 +6,15 @@
 
 ## Short technical description
 
-Academic software project for auditable ingestion and analysis of aggregated dengue surveillance data. It provides CSV contracts and provenance checks, series-building and forecasting services, period-level signals, a local Streamlit research platform, and a FastAPI interface.
+Academic software project for auditable ingestion and analysis of aggregated dengue surveillance data. It provides CSV contracts and provenance checks, series-building and forecasting services, period-level signals, a local Streamlit research platform, and a separate FastAPI interface.
 
 ## Descripción para LinkedIn (español)
 
-Coordiné y contribuí a EpiSentinel AI, un proyecto académico de ingeniería de datos epidemiológicos. Implementamos contratos de entrada y auditoría de procedencia para CSV, una canalización aislada de validación y construcción de series, y servicios de análisis retrospectivo expuestos mediante una plataforma local. Documentamos los límites de calendario, calidad y evaluación para evitar presentar resultados experimentales como alertas clínicas validadas.
+Coordiné y contribuí a EpiSentinel AI, un proyecto académico de ingeniería de datos epidemiológicos desarrollado con Python, pandas, Streamlit y FastAPI. El equipo implementó contratos de entrada y auditoría de procedencia para CSV, una canalización aislada de validación y construcción de series, y servicios de análisis retrospectivo. El informe histórico registra 219.083 filas aceptadas de 223.651 leídas. Mi contribución documentada se concentra en coordinación y trabajo de contratos y auditoría B01/B02.
 
 ## LinkedIn description (English)
 
-Coordinated and contributed to EpiSentinel AI, an academic epidemiological data engineering project. The team implemented CSV input contracts and provenance audits, an isolated validation and series-building pipeline, and retrospective analytics services exposed through a local platform. We documented calendar, data-quality, and evaluation limits so experimental outputs are not presented as clinically validated alerts.
+Coordinated and contributed to EpiSentinel AI, an academic epidemiological data engineering project built with Python, pandas, Streamlit, and FastAPI. The team implemented CSV input contracts and provenance audits, an isolated validation and series-building pipeline, and retrospective analytics services. The historical audit records 219,083 accepted rows from 223,651 read. My documented contribution focuses on project coordination and B01/B02 contract and source-audit work.
 
 ## CV bullets
 
