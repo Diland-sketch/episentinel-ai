@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600" role="img" aria-labelledby="title desc">
+<title id="title">EpiSentinel AI</title>
+<desc id="desc">A dark navy portfolio cover with a restrained abstract data quality and time series motif.</desc>
+<rect width="1600" height="600" fill="#0B1520"/>
+<g stroke="#A5B1BD" stroke-opacity=".17" fill="none"><path d="M0 150H1600M0 250H1600M0 350H1600M0 450H1600"/><path d="M120 0V600M280 0V600M440 0V600M600 0V600M760 0V600M920 0V600M1080 0V600M1240 0V600M1400 0V600"/></g>
+<g fill="none" stroke="#50D4CE" stroke-width="4"><path d="M960 370l90-80 75 28 82-110 78 42 104-118"/><circle cx="960" cy="370" r="8" fill="#50D4CE"/><circle cx="1050" cy="290" r="8" fill="#50D4CE"/><circle cx="1125" cy="318" r="8" fill="#50D4CE"/><circle cx="1207" cy="208" r="8" fill="#50D4CE"/><circle cx="1285" cy="250" r="8" fill="#50D4CE"/><circle cx="1389" cy="132" r="8" fill="#50D4CE"/></g>
+<text x="110" y="215" fill="#F5F6F8" font-family="Inter,Arial,sans-serif" font-size="28" letter-spacing="6">DATA ENGINEERING · RESEARCH</text>
+<text x="110" y="310" fill="#F5F6F8" font-family="Inter,Arial,sans-serif" font-size="62" font-weight="700">EpiSentinel AI</text>
+<text x="110" y="368" fill="#A5B1BD" font-family="Inter,Arial,sans-serif" font-size="29">Data Quality · Temporal Analytics · Predictive Research</text>
+<rect x="110" y="420" width="130" height="4" rx="2" fill="#50D4CE"/>
+</svg>
